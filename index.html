@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CNS pharmacology typed recall</title>
+<meta name="claude:search" content="A typed-answer recall drill on CNS pharmacology for medical and health sciences students. Type drug names, classes, targets, antidotes and adverse effects across eight modules, then review missed items.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1f4;--card:#fff;--ink:#111a24;--mute:#4d5a68;--line:#1f2d3d;--accent:#5b2a86;--ok:#0d6b3f;--no:#a3221b}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1.35rem;margin:8px 0;line-height:1.25}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px}
+button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+select{flex:1;min-width:180px}
+.card{background:var(--card);border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:8px;padding:20px;margin:12px 0}
+.q{font-size:1.2rem;font-weight:600;margin:0 0 14px}
+input{width:100%;font-size:1.1rem;margin-bottom:10px}
+.status,.goal{color:var(--mute);font-size:.9rem}
+.fb{border-left:5px solid var(--ok);padding:4px 12px;margin-top:14px}
+.fb.no{border-color:var(--no)}
+.bar{height:10px;border:1.5px solid var(--line);border-radius:5px;background:var(--card);overflow:hidden;margin:6px 0}
+.bar div{height:100%;background:var(--accent)}
+li{margin-bottom:10px}
+body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}button,select{touch-action:manipulation}select{min-width:0;max-width:100%}
+@media(max-width:480px){main{padding:10px}.card{padding:14px}.q{font-size:1.1rem}.card button{flex:1;width:100%}button{padding:8px 10px}}
+</style></head><body><main>
+<div class="row between"><label for="mod">Module</label><select id="mod"></select></div>
+<div class="row" style="margin-top:8px"><button id="shuf" aria-pressed="false">Shuffle: off</button><button id="reset">Reset progress</button><button id="sum">Summary</button></div>
+<h1 id="title"></h1>
+<div class="row between"><button id="prev">← Previous</button><strong id="count"></strong><button id="next">Next →</button></div>
+<div class="card" id="card"></div>
+<div class="bar"><div id="fill"></div></div>
+<div class="goal" id="goal" aria-live="polite"></div>
+</main>
+<script>
+const M=["Anxiolytic & Hypnotic Drugs","Drugs Used in Parkinsonism","Affective Disorders","Alzheimer’s Disease","Anti-Seizure & Antipsychotic Drugs","Drugs for Migraine","Drugs for Vertigo","General Anesthesia"];
+// prompt # answers (";" separates required items, "|" separates aliases) # pearl
+const D=[`
+Which ion flows into the neuron when GABA-A is activated?#chloride|cl|cl-|chloride ion#Cl⁻ influx causes hyperpolarization, calming the overactive circuit.
+Which GABA-A α subunit is targeted by Z-drugs for hypnosis?#alpha 1|a1|α1|1#α1 gives hypnotic effect; α2/3 (amygdala) give anti-anxiety effect.
+Name the three “LOT” benzodiazepines, safest in liver disease.#lorazepam;oxazepam;temazepam#They skip phase I, while the liver is still functioning.
+Antidote for benzodiazepine overdose?#flumazenil#Per lecture, only for anesthesia-procedure overdose. In regular users it causes acute withdrawal and severe seizures.
+Ultra-short-acting benzodiazepine used mainly for anesthetic induction?#midazolam#Duration under 1 hour.
+Which sedative class has no ceiling effect, so overdose can be lethal?#barbiturates|barbiturate#Narrow therapeutic index with respiratory depression.
+Name the anxiolytic that acts directly on 5-HT1A receptors.#buspirone#A serotonin receptor drug.
+Drug class of suvorexant and lemborexant?#orexin antagonist|orexin receptor antagonist|dora#Best sleep quality but expensive; used for sleep maintenance.
+Which hypnotic drug class is recommended for difficulty falling asleep (sleep latency)?#melatonin agonist|melatonin receptor agonist#Examples: ramelteon, tasimelteon.
+Recommended benzodiazepine for short-course treatment of acute anxiety?#lorazepam#An intermediate-acting BZD.
+Mainstay drug class for chronic anxiety?#ssri|ssris|selective serotonin reuptake inhibitor#Add a BZD during symptom flares.
+First-generation antihistamine used as a hypnotic?#hydroxyzine#H1 antagonist; dose raised from 10 to 25 mg.
+`,`
+Which neurons are progressively lost in the nigrostriatal pathway?#dopaminergic|dopamine|dopamine neurons|dopaminergic neurons#This leaves ACh relatively excessive.
+Antimuscarinic used for resting, pill-rolling tremor (the one detailed in lecture)?#trihexyphenidyl|benzhexol|trihexylphenidyl#Long-term use causes cognitive impairment.
+What is co-given with levodopa to block its peripheral conversion?#carbidopa#It does not cross the BBB.
+Which nutrient competes with levodopa absorption?#protein|amino acid|amino acids|high protein food#Separate from protein meals by at least 2 hours.
+Term for symptoms returning as a levodopa dose wears out before the next one?#wearing off|wearing off effect|end of dose#Chronic ADRs: dyskinesia, wearing-off, on-off phenomenon.
+Ergot-derived D2 agonist and D1 partial agonist?#bromocriptine#Lisuride is D2 agonist, D1 antagonist and serotonin agonist.
+Key vascular contraindication to ergot dopamine agonists?#peripheral vascular disease|pvd#Severe vasoconstriction. Also schizophrenia, peptic ulcer, lactation.
+Antiparkinson drug that releases DA, blocks NMDA and can cause livedo reticularis?#amantadine#Also ankle edema; used for mild PD.
+Enzyme irreversibly inhibited by selegiline?#mao-b|maob|monoamine oxidase b#Avoid with SSRIs/SNRIs (serotonin syndrome).
+COMT inhibitor that does NOT penetrate the BBB?#entacapone#Part of Stalevo (carbidopa + levodopa + entacapone).
+Serious hepatic ADR listed for the COMT inhibitors?#fulminant hepatic failure|acute liver failure|liver failure|hepatotoxicity#Also diarrhea.
+`,`
+Neurotrophic hypothesis of depression: which factor is decreased?#bdnf|brain derived neurotrophic factor#The amine hypothesis (low NE, 5-HT, DA) is considered most credible.
+SSRI whose active metabolite has a half-life of 8 days?#fluoxetine#Metabolite: norfluoxetine.
+Name the syndrome: hyperthermia, rigidity, myoclonus, rapid mental and vital sign changes.#serotonin syndrome#Dangerous with MAOIs.
+Antidepressant used as a smoking cessation aid?#bupropion#NE/DA reuptake inhibitor; lowers seizure threshold.
+Receptor blocked by mirtazapine to sustain NE release?#alpha 2|a2|α2|alpha 2 adrenergic receptor#Causes increased appetite and weight gain.
+Which serotonin modulator causes priapism?#trazodone#Also sedation and QT prolongation.
+Which serotonin modulator causes severe hepatotoxicity?#nefazodone#Also somnolence, dizziness, nausea.
+ECG finding marking TCA cardiotoxicity?#qrs prolongation|wide qrs|prolonged qrs|qrs widening#TCAs also lower the seizure threshold.
+Dietary amine that triggers hypertensive crisis with MAOIs?#tyramine#The “wine and cheese” reaction.
+Ion used as an antimanic drug, excreted in urine without metabolism?#lithium|li|li+|lithium carbonate#Chronic use causes hypothyroidism; overdose is treated with dialysis.
+Antidepressant acting on MT1 and MT2 receptors?#agomelatine#Resets disrupted circadian rhythm.
+`,`
+Which protein becomes hyperphosphorylated to form neurofibrillary tangles?#tau|tau protein#NFTs impair transport within neurons.
+MMSE score range for moderate Alzheimer’s disease?#10-20|20-10|10 to 20#Mild 21–26, severe 0–9.
+First-line cholinesterase inhibitor that is reversible and noncompetitive?#donepezil#Acts centrally; metabolized by CYP2D6 and 3A4.
+Cholinesterase inhibitor that also enhances ACh action on nicotinic receptors?#galantamine#Selective, competitive, reversible.
+Name a cardiac rate ADR of cholinesterase inhibitors.#bradycardia#Can lead to syncope.
+Receptor antagonized by memantine?#nmda|n methyl d aspartate#Uncompetitive; reduces glutamate excitotoxicity.
+Drug added to donepezil for moderate to severe disease?#memantine#Combination slows decline more than monotherapy.
+Antibody binding soluble Aβ protofibrils in early disease?#lecanemab#For mild cognitive impairment or mild dementia.
+Supplement to avoid in patients on antiplatelet drugs?#ginkgo|ginkgo biloba|แปะก๊วย#Antagonizes platelet activating factor receptor.
+`,`
+Which IV fluid must phenytoin be diluted in?#nss|normal saline|0.9% nacl|saline|0.9 nacl#Dextrose causes crystal precipitation.
+Phenytoin kinetics at high dose?#zero order|zero order kinetics#Enzyme saturation; needs therapeutic drug monitoring.
+Gum ADR of chronic phenytoin?#gingival hyperplasia|gum hyperplasia|gingival overgrowth#Also hirsutism, folate deficiency, teratogenicity.
+HLA allele to test before carbamazepine?#hla-b15.02|b15.02|hla-b*15:02|b*1502|1502#Risk of SJS/TEN in Asians.
+First-line broad-spectrum antiseizure drug that inhibits GABA transaminase?#valproic acid|valproate|vpa|depakine|depakin|sodium valproate#Also for mania and migraine prophylaxis.
+Fetal defect linked to first-trimester valproate?#neural tube defect|spina bifida|ntd#1–2% risk; valproate is a folate antagonist.
+Antiseizure drug binding synaptic vesicle protein SV2A?#levetiracetam|keppra#Renal excretion, few interactions; mood and behavior changes.
+Antiseizure drug listed with weight loss and renal stones?#topiramate|topamax#Also used for migraine.
+Channel subunit bound by gabapentin and pregabalin?#alpha 2 delta|a2d|α2δ|a2 delta#Calcium channel; renally excreted unchanged, so adjust dose.
+Dopamine pathway whose excess activity causes positive symptoms?#mesolimbic#Low mesocortical dopamine causes negative symptoms.
+Dopamine pathway where D2 blockade raises prolactin?#tuberoinfundibular#Nigrostriatal blockade causes EPS.
+Antipsychotic causing agranulocytosis?#clozapine#Also hypersalivation; not usually first-line.
+Third-generation antipsychotic that is a D2 partial agonist?#aripiprazole#A phenylpiperazine with low EPS, low metabolic effects and low HAM.
+EPS that is repetitive, involuntary and irreversible or takes years to recover?#tardive dyskinesia|td#Others: dystonia (days), akathisia (weeks), pseudo-parkinsonism (months).
+EPS of restlessness, typically appearing within weeks?#akathisia#EPS are time and dose dependent.
+Syndrome with fever, rigidity, altered consciousness, autonomic dysfunction and rhabdomyolysis on antipsychotics?#neuroleptic malignant syndrome|nms#Incidence 0.5–1%, mortality 20%.
+Which drug class given alone in bipolar disorder can switch the patient into mania?#ssri|ssris|selective serotonin reuptake inhibitor|antidepressant#Bipolar disorder is treated with mood stabilizers or antipsychotics.
+`,`
+Neuropeptide released on trigeminal activation that dilates cranial vessels?#cgrp|calcitonin gene related peptide#Substance P causes vessel leakage and mast cell release.
+Wave that produces the aura phase of migraine?#cortical spreading depression|csd#Valproate, topiramate, beta blockers and flunarizine inhibit it.
+Drug combined with ergotamine in Cafergot?#caffeine#It increases absorption.
+Name the toxicity from ergot overconsumption.#ergotism#Severe vasoconstriction and tissue necrosis. Limit in lecture: 6 tablets a day, 10 a week.
+Selective 5-HT agonist class that is best for severe migraine?#triptans|triptan#All have similar efficacy.
+Which triptan has the most rapid action?#rizatriptan#Almotriptan has fewer side effects.
+Acute migraine drug preferred in CAD or stroke?#lasmiditan#5-HT1F agonist with no vascular effect; causes dizziness and somnolence.
+Receptor targeted by lasmiditan?#5-ht1f|5ht1f#Found on trigeminal neurons.
+Beta blocker prophylaxis is contraindicated in which airway disease?#asthma#Also bradycardia and heart attack.
+Calcium channel blocker used for both migraine prevention and vertigo (name one)?#flunarizine|cinnarizine#Second line because of drowsiness, weight gain and EPS.
+Drug class used as prophylaxis for perimenstrual migraine?#nsaids|nsaid#Taken one week before the period.
+Injection listed for chronic migraine prevention?#botox|botulinum toxin#For chronic migraine.
+`,`
+First-line drug for Meniere disease?#betahistine|serc#Minimal sedation; for maintenance and prophylaxis.
+Name betahistine’s two receptor actions: agonist at which receptor, antagonist at which?#h1|h1 receptor;h3|h3 receptor#Weak H1 agonist (inner ear vasodilation), H3 antagonist (more histamine release).
+M1 antagonist that reduces motion-induced vertigo signals?#scopolamine|hyoscine#Acts on the vestibular nuclei and vestibulo-ocular pathway.
+D2 antagonist that reduces vertigo and vomiting through the CTZ?#metoclopramide#Blocks dopamine facilitation of vestibular firing.
+Benzodiazepine listed for vertigo?#diazepam#Hyperpolarizes vestibular nuclei neurons.
+`,`
+A lower MAC means the anesthetic has higher what?#potency|potent#MAC is minimal alveolar concentration.
+A lower blood gas partition coefficient gives faster or slower equilibrium?#faster|fast|quicker#Faster equilibrium means faster induction.
+Gaseous anesthetic that noncompetitively blocks NMDA receptors?#nitrous oxide|n2o#Good analgesic, weak anesthetic.
+Hypoxia that can occur when nitrous oxide is stopped?#diffusion hypoxia#Treat with 100% oxygen.
+Volatile anesthetic that is the most effective bronchodilator and not an airway irritant?#sevoflurane#Suitable in asthma and preferred in MI.
+Volatile anesthetic that irritates the airway, causing coughing and laryngospasm?#isoflurane#Still a bronchodilator; increases coronary blood flow.
+What process ends the effect of a single thiopental bolus?#redistribution#It moves to muscle and fat; not liver metabolism.
+Intravenous anesthetic with a significant antiemetic effect?#propofol#Recovery is faster than with thiopental.
+Intravenous agent producing dissociative anesthesia?#ketamine#Sedation, analgesia and amnesia with spontaneous breathing.
+Drug added to control ketamine-induced salivation?#atropine|anticholinergic#Ketamine also causes lacrimation.
+A key intracranial contraindication to ketamine?#raised icp|increased icp|icp|high icp|raised intracranial pressure|increased intracranial pressure|cerebral ischemia#It raises cerebral blood flow and metabolism.
+`];
+const NAMES="citalopram escitalopram nortriptyline amitriptyline trazodone nefazodone lorazepam clonazepam".split(" ");
+const Q=D.flatMap((t,m)=>t.trim().split("\n").map((l,i)=>{const[p,a,e]=l.split("#");return{id:m+"-"+i,m,p,a:a.split(";").map(x=>x.split("|")),e}}));
+const norm=s=>s.toLowerCase().replace(/α/g,"a").replace(/δ/g,"d").replace(/[^a-z0-9\u0e00-\u0e7f]/g,"");
+function dist(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,r[j]+1,r[j-1]+(a[i-1]!==b[j-1]));r=n}return r[b.length]}
+function match(x,al){const s=norm(x);if(al.some(a=>norm(a)===s))return true;if(NAMES.includes(s)||/\d/.test(s))return false;
+return al.some(a=>{const t=norm(a);if(t.length<5||/^hypo/.test(t)!==/^hypo/.test(s)||/^hyper/.test(t)!==/^hyper/.test(s))return false;return dist(s,t)<=(t.length>10?2:1)})}
+const $=id=>document.getElementById(id);
+let st={},list=[],k=0,shuffle=false,summary=false,armed=false;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const answer=q=>q.a.map(g=>g[0]).join(", ");
+function build(){const v=$("mod").value;list=Q.filter(q=>v==="all"||q.m==v);if(shuffle)for(let i=list.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}k=0;summary=false;render()}
+function render(){
+const q=list[k],s=st[q.id]||(st[q.id]={found:[],r:null});
+$("title").textContent=summary?"Review summary":M[q.m];
+$("count").textContent=(k+1)+" / "+list.length;
+$("prev").disabled=!summary&&k===0;$("next").disabled=summary;$("next").textContent=k===list.length-1?"Finish":"Next →";
+const n=r=>list.filter(x=>st[x.id]&&st[x.id].r===r).length,c=n("c"),w=n("i"),sk=n("s");
+$("goal").textContent=`Goal Progress: ${c}/${list.length} concepts | Correct ${c} | Incorrect ${w} | Skipped ${sk}`;
+$("fill").style.width=100*c/list.length+"%";
+if(summary){const miss=list.filter(x=>st[x.id]&&(st[x.id].r==="i"||st[x.id].r==="s"));
+$("card").innerHTML=`<p class="q">${c} of ${list.length} correct. ${list.length-c-w-sk} unanswered.</p>`+(miss.length?`<ol>${miss.map(x=>`<li>${esc(x.p)}<br><strong>${esc(answer(x))}</strong><br><span class="status">${esc(x.e)}</span></li>`).join("")}</ol><button class="main" id="retry">Retry missed items</button>`:"<p>No missed items so far.</p>");
+if(miss.length)$("retry").onclick=()=>{miss.forEach(x=>delete st[x.id]);list=miss;k=0;summary=false;render()};return}
+$("card").innerHTML=`<p class="q">${esc(q.p)}</p>`+(s.r?"":`<input id="in" autocomplete="off" autocorrect="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="Type answer and press Enter" aria-label="Your answer"><div class="row"><button class="main" id="check">Check answer</button><button id="hint">Show hint</button><button id="skip">Reveal / Skip</button></div><p class="status" id="ht" aria-live="polite"></p>`)+
+`<p class="status" aria-live="polite">Found: ${s.found.length}/${q.a.length}${s.r?"":" | Press Enter to submit"}${s.found.length&&!s.r?" | "+esc(s.found.map(i=>q.a[i][0]).join(", ")):""}</p>`+
+(s.r?`<div class="fb ${s.r==="c"?"":"no"}"><strong>${s.r==="c"?"✓ Correct":s.r==="i"?"✗ Incorrect":"Skipped"}</strong>${s.typed?`<div>You typed: ${esc(s.typed)}</div>`:""}<div>Answer: <strong>${esc(answer(q))}</strong></div><div>${esc(q.e)}</div></div><p><button class="main" id="go">${k===list.length-1?"See summary":"Next prompt"}</button></p>`:"");
+if(s.r){$("go").onclick=step;$("go").focus({preventScroll:true});return}
+const inp=$("in");if(matchMedia("(pointer:fine)").matches)inp.focus({preventScroll:true});
+$("skip").onclick=()=>{s.r="s";render()};
+$("hint").onclick=()=>{$("ht").textContent="Hint: "+q.a.filter((g,i)=>!s.found.includes(i)).map(g=>{const t=g[0];let n=0;return t.replace(/[a-z0-9]/gi,c=>n++===0&&t.length>3?c:"_ ").trim()+" ("+t.replace(/[^a-z0-9]/gi,"").length+" characters)"}).join(", ");inp.focus()};
+const submit=()=>{if(!inp.value.trim())return;
+let bad=false;for(const part of (q.a.length>1?inp.value.split(/,|;|\band\b/i):[inp.value])){if(!part.trim())continue;const i=q.a.findIndex(g=>match(part,g));if(i<0)bad=true;else if(!s.found.includes(i))s.found.push(i)}
+if(bad){s.r="i";s.typed=inp.value}else if(s.found.length===q.a.length)s.r="c";render()};
+$("check").onclick=submit;
+inp.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing&&!e.repeat){e.preventDefault();submit()}}}
+function step(){if(k<list.length-1)k++;else summary=true;render()}
+$("mod").innerHTML=`<option value="all">All modules</option>`+M.map((m,i)=>`<option value="${i}">${m}</option>`).join("");
+$("mod").onchange=build;
+$("shuf").onclick=()=>{shuffle=!shuffle;$("shuf").textContent="Shuffle: "+(shuffle?"on":"off");$("shuf").setAttribute("aria-pressed",shuffle);build()};
+$("reset").onclick=()=>{const b=$("reset");if(!armed){armed=true;b.textContent="Tap again to reset";setTimeout(()=>{armed=false;b.textContent="Reset progress"},3000);return}armed=false;b.textContent="Reset progress";st={};build()};
+$("sum").onclick=()=>{summary=true;render()};
+$("prev").onclick=()=>{if(summary)summary=false;else k--;render()};
+$("next").onclick=step;
+build();
+</script></body></html>
