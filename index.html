@@ -164,7 +164,7 @@ $("card").innerHTML=`<p class="q">${esc(q.p)}</p>`+(s.r?"":`<input id="in" autoc
 if(s.r){$("go").onclick=step;$("go").focus({preventScroll:true});return}
 const inp=$("in");if(matchMedia("(pointer:fine)").matches)inp.focus({preventScroll:true});
 $("skip").onclick=()=>{s.r="s";render()};
-$("hint").onclick=()=>{$("ht").textContent="Hint: "+q.a.filter((g,i)=>!s.found.includes(i)).map(g=>{const t=g[0];let n=0;return t.replace(/[a-z0-9]/gi,c=>n++===0&&t.length>3?c:"_ ").trim()+" ("+t.replace(/[^a-z0-9]/gi,"").length+" characters)"}).join(", ");inp.focus()};
+$("hint").onclick=()=>{s.h=(s.h||0)+1;$("ht").textContent="Hint: "+q.a.filter((g,i)=>!s.found.includes(i)).map(g=>{const t=g[0];let e=0,c=0;while(e<t.length-1&&c<s.h){if(t[e]!==" ")c++;e++}return t.slice(0,e)+"…"}).join(", ");$("hint").textContent="More hint";if(matchMedia("(pointer:fine)").matches)inp.focus()};
 const submit=()=>{if(!inp.value.trim())return;
 let bad=false;for(const part of (q.a.length>1?inp.value.split(/,|;|\band\b/i):[inp.value])){if(!part.trim())continue;const i=q.a.findIndex(g=>match(part,g));if(i<0)bad=true;else if(!s.found.includes(i))s.found.push(i)}
 if(bad){s.r="i";s.typed=inp.value}else if(s.found.length===q.a.length)s.r="c";render()};
