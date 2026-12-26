@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CNS pharmacology typed recall</title>
-<meta name="claude:search" content="A typed-answer recall drill on CNS pharmacology for medical and health sciences students. Type drug names, classes, targets, antidotes and adverse effects across eight modules, then review missed items.">
+<meta name="claude:search" content="A typed-answer recall drill on CNS pharmacology for medical and health sciences students. Type drug names, classes, targets, antidotes and adverse effects across ten modules, then review missed items.">
 <style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1f4;--card:#fff;--ink:#111a24;--mute:#4d5a68;--line:#1f2d3d;--accent:#5b2a86;--ok:#0d6b3f;--no:#a3221b}
 *{box-sizing:inherit}
@@ -37,7 +37,7 @@ body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}button,select{touch-ac
 <div class="goal" id="goal" aria-live="polite"></div>
 </main>
 <script>
-const M=["Anxiolytic & Hypnotic Drugs","Drugs Used in Parkinsonism","Affective Disorders","Alzheimer’s Disease","Anti-Seizure & Antipsychotic Drugs","Drugs for Migraine","Drugs for Vertigo","General Anesthesia"];
+const M=["Anxiolytic & Hypnotic Drugs","Drugs Used in Parkinsonism","Affective Disorders","Alzheimer’s Disease","Anti-Seizure & Antipsychotic Drugs","Drugs for Migraine","Drugs for Vertigo","General Anesthesia","Drug Abuse","Local Anesthesia"];
 // prompt # answers (";" separates required items, "|" separates aliases) # pearl
 const D=[`
 Which ion flows into the neuron when GABA-A is activated?#chloride|cl|cl-|chloride ion#Cl⁻ influx causes hyperpolarization, calming the overactive circuit.
@@ -52,6 +52,17 @@ Which hypnotic drug class is recommended for difficulty falling asleep (sleep la
 Recommended benzodiazepine for short-course treatment of acute anxiety?#lorazepam#An intermediate-acting BZD.
 Mainstay drug class for chronic anxiety?#ssri|ssris|selective serotonin reuptake inhibitor#Add a BZD during symptom flares.
 First-generation antihistamine used as a hypnotic?#hydroxyzine#H1 antagonist; dose raised from 10 to 25 mg.
+BZD effect on GABA-A receptor: it increases the receptor’s what for GABA?#affinity#This enhances inhibitory action.
+Name the long-acting, intermediate-type reference BZD whose phase I and II metabolites are both active.#diazepam#Stays in the body a long time.
+Barbiturate used for anticonvulsant and anesthesia that is the long-acting example?#phenobarbital|phenobarbitone#Slow onset; anxiolytic and hypnotic use is now rare.
+Name the excretion-enhancing measure for barbiturate overdose.#urine alkalinization|alkalinization|alkalinize urine#Barbiturates ionize in alkaline urine.
+CYP enzyme listed as induced by barbiturates?#cyp2c9|2c9#Also tolerance and physical dependence.
+Name the three Z-drugs.#zolpidem;zaleplon;eszopiclone#α1-selective hypnotics that do not disrupt sleep quality.
+Receptor stimulated by ramelteon and tasimelteon?#melatonin|melatonin receptor#Used for sleep-onset problems.
+Receptor blocked by hydroxyzine?#h1|histamine 1|h1 receptor#First-generation antihistamine.
+Orexin antagonists are preferred for which sleep problem?#sleep maintenance|maintenance insomnia|sleep maintenance insomnia#For waking repeatedly through the night.
+Interaction: what happens to CNS depression when a BZD is taken with alcohol?#increases|increase|additive|potentiated|enhanced#The BZD ceiling effect is lost and it can be fatal.
+Drug family (name ending) that interacts with triazolam?#azole|azoles|zole|azole antifungal#Listed as the -zole interaction.
 `,`
 Which neurons are progressively lost in the nigrostriatal pathway?#dopaminergic|dopamine|dopamine neurons|dopaminergic neurons#This leaves ACh relatively excessive.
 Antimuscarinic used for resting, pill-rolling tremor (the one detailed in lecture)?#trihexyphenidyl|benzhexol|trihexylphenidyl#Long-term use causes cognitive impairment.
@@ -64,6 +75,16 @@ Antiparkinson drug that releases DA, blocks NMDA and can cause livedo reticulari
 Enzyme irreversibly inhibited by selegiline?#mao-b|maob|monoamine oxidase b#Avoid with SSRIs/SNRIs (serotonin syndrome).
 COMT inhibitor that does NOT penetrate the BBB?#entacapone#Part of Stalevo (carbidopa + levodopa + entacapone).
 Serious hepatic ADR listed for the COMT inhibitors?#fulminant hepatic failure|acute liver failure|liver failure|hepatotoxicity#Also diarrhea.
+Antimuscarinic used for Parkinson disease whose name starts “benz”?#benztropine|benztrophine#Anticholinergic for Parkinson disease.
+L-DOPA is the precursor of which neurotransmitter?#dopamine#Given with carbidopa.
+L-DOPA/carbidopa mainly improves akinesia and which other motor sign?#rigidity#Tremor responds better to antimuscarinics.
+Ergot D2 agonist used for prolactinoma and to decrease lactation?#bromocriptine#Also acromegaly and peripartum cardiomyopathy.
+Ergot derivative that is a D2 agonist, D1 antagonist and serotonin agonist?#lisuride#Compare bromocriptine: D1 partial agonist.
+Antiparkinson drug also used for influenza A2?#amantadine#Also used for mild PD.
+MAO-B inhibitor used to reduce levodopa wearing-off?#selegiline|deprenyl#Also for early PD.
+Interaction: trihexyphenidyl with potassium chloride can cause what?#gastritis#Alcohol and barbiturates give additive effects.
+Interaction: selegiline with SSRIs or SNRIs risks what?#serotonin syndrome#Avoid the combination.
+High-dose selegiline with tyramine-rich meals can raise what?#blood pressure|bp#MAO-B selectivity is dose dependent.
 `,`
 Neurotrophic hypothesis of depression: which factor is decreased?#bdnf|brain derived neurotrophic factor#The amine hypothesis (low NE, 5-HT, DA) is considered most credible.
 SSRI whose active metabolite has a half-life of 8 days?#fluoxetine#Metabolite: norfluoxetine.
@@ -71,14 +92,26 @@ Name the syndrome: hyperthermia, rigidity, myoclonus, rapid mental and vital sig
 Antidepressant used as a smoking cessation aid?#bupropion#NE/DA reuptake inhibitor; lowers seizure threshold.
 Receptor blocked by mirtazapine to sustain NE release?#alpha 2|a2|α2|alpha 2 adrenergic receptor#Causes increased appetite and weight gain.
 Which serotonin modulator causes priapism?#trazodone#Also sedation and QT prolongation.
-Which serotonin modulator causes severe hepatotoxicity?#nefazodone#Also somnolence, dizziness, nausea.
 ECG finding marking TCA cardiotoxicity?#qrs prolongation|wide qrs|prolonged qrs|qrs widening#TCAs also lower the seizure threshold.
 Dietary amine that triggers hypertensive crisis with MAOIs?#tyramine#The “wine and cheese” reaction.
 Ion used as an antimanic drug, excreted in urine without metabolism?#lithium|li|li+|lithium carbonate#Chronic use causes hypothyroidism; overdose is treated with dialysis.
 Antidepressant acting on MT1 and MT2 receptors?#agomelatine#Resets disrupted circadian rhythm.
+Name the SNRI ending in -faxine.#venlafaxine|desvenlafaxine#Duloxetine is also an SNRI.
+Which SSRI ending in -traline is listed?#sertraline#SSRI name endings: -traline, -xetine, -lopram.
+Antidepressant causing increased appetite and weight gain through antihistamine activity?#mirtazapine#Blocks presynaptic α2.
+Serious erectile ADR of trazodone?#priapism#A classic trazodone association.
+Which drug causes priapism and is used for MDD and insomnia?#trazodone#A serotonin modulator.
+Tertiary TCA used for neuropathic pain?#amitriptyline#Nortriptyline is a secondary TCA.
+TCAs are absolutely contraindicated after a recent what?#myocardial infarction|mi|heart attack#Also conduction abnormalities and MAOI use.
+Which MAO isoform does moclobemide inhibit?#mao-a|maoa#Selective MAO-A inhibitor.
+Thyroid ADR of chronic lithium use?#hypothyroidism#Also tremor and polyuria.
+Agomelatine acts on which two receptors?#mt1;mt2#Resets circadian rhythm.
+Name the two SSRIs that inhibit CYP2D6.#fluoxetine;paroxetine#Expect higher levels of CYP2D6 substrates.
+Which CYP enzyme metabolizes bupropion?#cyp2b6|2b6#Bupropion also inhibits CYP2D6.
+Which CYP enzyme does bupropion inhibit?#cyp2d6|2d6#It is metabolized by CYP2B6.
+SSRI combined with which antidepressant class is dangerous?#maoi|maois|mao inhibitor|monoamine oxidase inhibitor#Risk of serotonin syndrome.
 `,`
 Which protein becomes hyperphosphorylated to form neurofibrillary tangles?#tau|tau protein#NFTs impair transport within neurons.
-MMSE score range for moderate Alzheimer’s disease?#10-20|20-10|10 to 20#Mild 21–26, severe 0–9.
 First-line cholinesterase inhibitor that is reversible and noncompetitive?#donepezil#Acts centrally; metabolized by CYP2D6 and 3A4.
 Cholinesterase inhibitor that also enhances ACh action on nicotinic receptors?#galantamine#Selective, competitive, reversible.
 Name a cardiac rate ADR of cholinesterase inhibitors.#bradycardia#Can lead to syncope.
@@ -86,6 +119,11 @@ Receptor antagonized by memantine?#nmda|n methyl d aspartate#Uncompetitive; redu
 Drug added to donepezil for moderate to severe disease?#memantine#Combination slows decline more than monotherapy.
 Antibody binding soluble Aβ protofibrils in early disease?#lecanemab#For mild cognitive impairment or mild dementia.
 Supplement to avoid in patients on antiplatelet drugs?#ginkgo|ginkgo biloba|แปะก๊วย#Antagonizes platelet activating factor receptor.
+Cholinesterase inhibitor available as a patch for mild to moderate AD?#rivastigmine#An AChE inhibitor.
+Drug said to restore receptor function by stabilizing membrane fluidity?#piracetam#A GABA derivative.
+Supplement that is a precursor of phosphatidylcholine and ACh?#citicoline#Phospholipid precursor.
+Name the herbal supplement with antioxidant action and MAO inhibition in AD.#ginkgo|ginkgo biloba#Avoid with antiplatelet drugs.
+Name the two CYP enzymes that metabolize donepezil and galantamine.#cyp2d6|2d6;cyp3a4|3a4#Sites for potential drug interactions.
 `,`
 Which IV fluid must phenytoin be diluted in?#nss|normal saline|0.9% nacl|saline|0.9 nacl#Dextrose causes crystal precipitation.
 Phenytoin kinetics at high dose?#zero order|zero order kinetics#Enzyme saturation; needs therapeutic drug monitoring.
@@ -104,6 +142,25 @@ EPS that is repetitive, involuntary and irreversible or takes years to recover?#
 EPS of restlessness, typically appearing within weeks?#akathisia#EPS are time and dose dependent.
 Syndrome with fever, rigidity, altered consciousness, autonomic dysfunction and rhabdomyolysis on antipsychotics?#neuroleptic malignant syndrome|nms#Incidence 0.5–1%, mortality 20%.
 Which drug class given alone in bipolar disorder can switch the patient into mania?#ssri|ssris|selective serotonin reuptake inhibitor|antidepressant#Bipolar disorder is treated with mood stabilizers or antipsychotics.
+Main ion channel blocked by phenytoin?#sodium|na|na+|voltage gated sodium channel#Voltage-dependent block.
+Maximum adult IV push rate of phenytoin, in mg per minute?#50|50 mg/min#Faster causes arrhythmia and hypotension.
+Seizure type in which phenytoin is not used?#absence|absence seizure|petit mal#Used for GTC, focal and status epilepticus.
+Blood disorder from phenytoin-related folate deficiency?#megaloblastic anemia#Also peripheral neuropathy.
+Does phenytoin induce or inhibit CYP3A4?#induce|induces|inducer|induction#Lowers oral contraceptive and DOAC effect.
+Antiseizure barbiturate that can cause paradoxical irritability in children?#phenobarbital|phenobarbitone#Also hyperactivity and behavior change.
+Antiseizure drug showing autoinduction?#carbamazepine|cbz#Half-life falls from 30 h to 10–20 h.
+Valproate is effective for which seizure with a brief blank stare?#absence|absence seizure|petit mal#Broad-spectrum drug.
+High-potency butyrophenone antipsychotic?#haloperidol#High EPS risk; QT prolongation.
+High-potency phenothiazine antipsychotic?#fluphenazine#Low HAM effects.
+Low-potency phenothiazine antipsychotic?#chlorpromazine#More HAM effects.
+Second-generation benzisoxazole antipsychotic?#risperidone#Moderate EPS.
+Blood test monitored regularly with clozapine?#cbc|complete blood count|wbc|anc#Risk of agranulocytosis.
+Antipsychotic listed as first line for schizophrenia and bipolar disorder?#quetiapine#Low EPS, high metabolic effects.
+Interaction: does omeprazole raise or lower phenytoin levels?#raise|raises|increase|increases#It inhibits CYP2C9/2C19, as do isoniazid and azoles.
+Interaction: does rifampin raise or lower phenytoin levels?#lower|lowers|decrease|decreases#It induces CYP2C9/2C19.
+What do antacids do to phenytoin absorption?#decrease|decreases|lower|reduce|reduces#Also avoid milk, calcium and iron together.
+Interaction: carbamazepine does what to warfarin clearance?#increase|increases|raise|induces#CYP2C9 induction weakens warfarin.
+Is valproate an enzyme inducer or inhibitor?#inhibitor|inhibits|inhibition#Unlike phenytoin and carbamazepine.
 `,`
 Neuropeptide released on trigeminal activation that dilates cranial vessels?#cgrp|calcitonin gene related peptide#Substance P causes vessel leakage and mast cell release.
 Wave that produces the aura phase of migraine?#cortical spreading depression|csd#Valproate, topiramate, beta blockers and flunarizine inhibit it.
@@ -117,12 +174,17 @@ Beta blocker prophylaxis is contraindicated in which airway disease?#asthma#Also
 Calcium channel blocker used for both migraine prevention and vertigo (name one)?#flunarizine|cinnarizine#Second line because of drowsiness, weight gain and EPS.
 Drug class used as prophylaxis for perimenstrual migraine?#nsaids|nsaid#Taken one week before the period.
 Injection listed for chronic migraine prevention?#botox|botulinum toxin#For chronic migraine.
+Triptans are agonists at which neurotransmitter’s receptors?#serotonin|5-ht|5ht#They lower CGRP and constrict vessels.
+Cold-triggered small-vessel disease that contraindicates triptans?#raynaud|raynauds|raynaud disease#Also ischemic heart disease.
+Blood pressure condition that contraindicates triptans?#uncontrolled hypertension|hypertension#Triptans are vasoconstrictors.
+Name a beta blocker used for migraine prophylaxis.#propranolol|propanolol|atenolol|nadolol#Daily use; 2–6 weeks for benefit.
 `,`
 First-line drug for Meniere disease?#betahistine|serc#Minimal sedation; for maintenance and prophylaxis.
 Name betahistine’s two receptor actions: agonist at which receptor, antagonist at which?#h1|h1 receptor;h3|h3 receptor#Weak H1 agonist (inner ear vasodilation), H3 antagonist (more histamine release).
 M1 antagonist that reduces motion-induced vertigo signals?#scopolamine|hyoscine#Acts on the vestibular nuclei and vestibulo-ocular pathway.
 D2 antagonist that reduces vertigo and vomiting through the CTZ?#metoclopramide#Blocks dopamine facilitation of vestibular firing.
 Benzodiazepine listed for vertigo?#diazepam#Hyperpolarizes vestibular nuclei neurons.
+H1 antagonist used for acute vertigo, paired in lecture with diphenhydramine?#dimenhydrinate#Also M1 antagonist; mild sedation.
 `,`
 A lower MAC means the anesthetic has higher what?#potency|potent#MAC is minimal alveolar concentration.
 A lower blood gas partition coefficient gives faster or slower equilibrium?#faster|fast|quicker#Faster equilibrium means faster induction.
@@ -135,8 +197,74 @@ Intravenous anesthetic with a significant antiemetic effect?#propofol#Recovery i
 Intravenous agent producing dissociative anesthesia?#ketamine#Sedation, analgesia and amnesia with spontaneous breathing.
 Drug added to control ketamine-induced salivation?#atropine|anticholinergic#Ketamine also causes lacrimation.
 A key intracranial contraindication to ketamine?#raised icp|increased icp|icp|high icp|raised intracranial pressure|increased intracranial pressure|cerebral ischemia#It raises cerebral blood flow and metabolism.
+Ultra-short-acting barbiturate used as an IV induction agent?#thiopental|sodium thiopental|thiopentone#Potent anesthetic, weak analgesic.
+Interaction: N2O speeding uptake of a co-administered anesthetic is called what?#second gas effect|secondary gas effect#Less of the other agent is needed.
+Cardiac drug class needing precaution with thiopental?#beta blocker|beta blockers|beta adrenergic blocker#Also low cardiac output and hypovolemia.
+`,`
+Reduced drug effect with repeated use, needing a higher dose?#tolerance#Some adverse effects may not develop tolerance.
+Dependence shown by intense craving and compulsive drug seeking?#psychological dependence|addiction#Mesocorticolimbic dopamine pathway.
+Receptor at which ethanol enhances inhibition?#gaba-a|gabaa|gaba a|gaba#Chronic use downregulates it.
+Excitatory receptor inhibited by ethanol and upregulated with chronic use?#nmda#Abrupt cessation causes hyperexcitability.
+Acutely, does ethanol increase or decrease brain excitability?#decrease|decreases|reduce|depress#GABA-A up, NMDA down.
+Name the usual seizure type in alcohol withdrawal.#generalized tonic clonic|tonic clonic|gtc|gtcs#Status epilepticus is uncommon.
+Typical window for alcohol withdrawal seizures, in hours?#36-60|36 to 60#Occur in 5–10%; may start as early as 6 h.
+Most common type of alcohol withdrawal hallucination?#tactile#At 24–48 h.
+Severe withdrawal stage after 60 h with agitation, fever and tachycardia?#delirium tremens|dts#Peaks at 5 days.
+Amphetamine reverses which transporter to release dopamine?#dat|dopamine transporter#Also interferes with VMAT.
+Psychiatric picture of amphetamine psychosis resembles acute paranoid what?#schizophrenia#Severity follows duration and frequency of use.
+MDMA mainly increases release and blocks reuptake of which transmitter?#serotonin|5-ht|5ht#Repeated use depletes serotonin.
+Main psychoactive cannabinoid?#thc|tetrahydrocannabinol|delta 9 thc#Acts on CB1 and CB2.
+Cannabis constituent without THC-like intoxication?#cbd|cannabidiol#Enhances 5-HT1A function; anxiolytic.
+Main receptor activated by mitragynine?#mu|mu opioid|μ|opioid#Kratom also raises NE and 5-HT.
+Kratom effect at low to moderate dose (1–5 g raw leaves)?#stimulation|stimulant|mild stimulation#Dose-dependent effect.
+Kratom effect at moderate to high dose (5–15 g raw leaves)?#opioid like|opioid|opioid like effect#Chronic use: cheek hyperpigmentation, weight loss, psychosis.
+α2 agonist for autonomic symptoms of opioid withdrawal?#clonidine#Loperamide is used for diarrhea.
+Partial μ agonist used sublingually to taper opioids?#buprenorphine#Methadone is the oral full agonist.
+Does chronic alcohol use induce or inhibit alcohol metabolism?#induce|induces|induction|inducer#Contributes to tolerance.
+Giving an opioid antagonist to a dependent person causes what kind of withdrawal?#precipitated|precipitated withdrawal#Contrast with spontaneous withdrawal.
+`,`
+Local anesthetics reversibly block what?#nerve conduction|conduction|nerve impulse conduction|nerve impulses#Sensory block is most prominent.
+Ion channel blocked by local anesthetics?#sodium|na|na+|voltage gated sodium channel#Blocks the action potential.
+Which is lost first in local anesthesia: pain, temperature, touch or motor?#pain#Order: pain, temperature, touch, motor.
+Which function is lost last in local anesthesia?#motor|motor function#Order: pain, temperature, touch, motor.
+Higher lipid solubility of a local anesthetic mainly increases its what?#potency|potent#Greater membrane penetration.
+A pKa closer to tissue pH gives faster or slower onset?#faster|fast|quicker#More drug is un-ionized and crosses the membrane.
+Which class is metabolized by plasma cholinesterase, esters or amides?#esters|ester#Amides are metabolized in the liver.
+Main organ metabolizing amide local anesthetics?#liver|hepatic#Caution in liver disease.
+Effect of adding a vasoconstrictor on duration of action?#prolongs|prolong|increase|increases|longer#Slower absorption, less systemic toxicity.
+Agent that reverses soft-tissue anesthesia from vasoconstrictor-containing injections?#phentolamine|phentolamine mesylate#An alpha blocker; it does not treat systemic toxicity.
+Most commonly used local anesthetic?#lidocaine|lignocaine#An amide.
+Local anesthetic linked to neonatal methemoglobinemia?#prilocaine#An amide.
+Long-acting local anesthetic known for cardiotoxicity?#bupivacaine#High lipid solubility.
+Popular dental local anesthetic?#articaine#Widely used in dentistry.
+Local anesthetic your course flags for fetal risk?#mepivacaine#Possible teratogenic effects and neonatal toxicity; not used in obstetrics.
+Local anesthetic potency is mainly associated with which property?#lipid solubility|lipophilicity|hydrophobicity#Potency goes with lipid solubility.
+Onset of action is mainly associated with lipid solubility and what else?#pka#Lower pKa means faster onset.
+Duration of action is associated with lipid solubility and what else?#protein binding#Higher binding means longer duration.
+Main plasma protein that binds local anesthetics?#aag|alpha 1 acid glycoprotein|α1-acid glycoprotein#More binding prolongs action.
+Are local anesthetics weak acids or weak bases?#weak base|weak bases|base|bases#pKa about 7.6 to 9.
+Which form crosses the nerve membrane: ionized or un-ionized?#un-ionized|unionized|nonionized|non-ionized#Only the un-ionized form crosses.
+Which form binds the sodium channel inside the cell?#ionized|protonated|ionized form#It re-ionizes in the cytoplasm.
+For pKa 8.5 at pH 7.5, what is the un-ionized to ionized ratio?#1:10|1/10#log ratio = pH − pKa = −1.
+Smaller molecular weight makes diffusion faster or slower?#faster|fast|quicker#Smaller molecules cross membranes more rapidly.
+Which nerve fibers are most sensitive (name both)?#a delta|aδ|a delta fiber;c|c fiber#Small-diameter peripheral fibers.
+Interaction: amide local anesthetics are metabolized by which enzyme system?#cyp450|cytochrome p450|p450|cyp#Potential drug interactions; liver disease raises toxicity.
+Amide local anesthetic mainly metabolized by plasma esterases?#articaine#About 90%, giving a short half-life.
+Interaction: procaine’s metabolite PABA may antagonize which antibacterials?#sulfonamides|sulfonamide|sulfa drugs#PABA also underlies ester hypersensitivity.
+Deficiency of which enzyme prolongs ester local anesthetics?#pseudocholinesterase|plasma cholinesterase|butyrylcholinesterase#Raises systemic toxicity risk.
+Vasoconstrictor commonly combined with lidocaine?#epinephrine|adrenaline#Slows absorption and lengthens duration.
+Name a body site where vasoconstrictor-containing local anesthetic should not be used.#finger|fingers|toe|toes|nose|penis#Peripheral tissues risk ischemia.
+Urine change that increases local anesthetic excretion?#acidification|urinary acidification|acidic|acidify#Ion trapping of weak bases.
+Early CNS toxicity: numbness around which body part, with metallic taste?#mouth|circumoral|lips|tongue#Also dizziness, tinnitus and restlessness.
+CNS excitation from local anesthetics results from blocking which neurons first?#inhibitory|gabaergic|inhibitory neurons|gaba#Disinhibition leads to seizures.
+Local anesthetic that also treats ventricular dysrhythmias intravenously?#lidocaine|lignocaine#Widely used in many block types.
+Local anesthetic used mainly for spinal and corneal anesthesia?#tetracaine#An ester.
+Surface anesthetic found in sore throat lozenges?#benzocaine#Gel, ointment or spray.
+Local anesthetic that blocks NE reuptake and causes vasoconstriction?#cocaine#The first local anesthetic.
+Prilocaine metabolite that causes methemoglobinemia?#o-toluidine|otoluidine|ortho toluidine|toluidine#Avoided in obstetric anesthesia.
 `];
-const NAMES="citalopram escitalopram nortriptyline amitriptyline trazodone nefazodone lorazepam clonazepam".split(" ");
+const C={"chloride": "A negatively charged halogen ion", "alpha 1": "First Greek-letter subunit; its number follows", "lorazepam": "A -pam BZD, intermediate acting, part of LOT", "flumazenil": "Starts like “flu”; competes at the BZD site", "midazolam": "A -zolam used by anesthetists", "barbiturates": "Phenobarbital’s family", "buspirone": "Ends in -spirone, not a BZD", "orexin antagonist": "Blocks a wake-promoting neuropeptide", "melatonin agonist": "Mimics the sleep hormone of darkness", "ssri": "Blocks SERT only", "hydroxyzine": "An antihistamine ending in -zine", "affinity": "How tightly a receptor binds its ligand", "diazepam": "The classic long-acting -pam", "phenobarbital": "“Pheno-” plus the barbiturate ending", "urine alkalinization": "Change urine pH to trap an acidic drug", "cyp2c9": "The CYP2C enzyme that handles warfarin", "zolpidem": "Think Z", "melatonin": "Pineal hormone", "h1": "The histamine receptor of allergy", "sleep maintenance": "Waking again and again", "increases": "Do two depressants add or cancel?", "azole": "Antifungal name ending", "dopaminergic": "Name the transmitter these neurons make", "trihexyphenidyl": "“Tri-hexy” antimuscarinic", "carbidopa": "Has -dopa in its name but stays outside the brain", "protein": "A macronutrient made of the same units as L-DOPA", "wearing off": "The dose “fades” before the next one", "bromocriptine": "Ergot drug starting with a halogen’s name", "peripheral vascular disease": "Narrowed vessels in the limbs", "amantadine": "Antiviral ending in -adine", "mao-b": "The monoamine oxidase isoform favoring dopamine", "entacapone": "A -capone that stays in the periphery", "fulminant hepatic failure": "Think sudden, severe organ damage below the right ribs", "benztropine": "Atropine-like name with a benzene start", "dopamine": "The catecholamine before norepinephrine", "rigidity": "Cogwheel", "lisuride": "Ergot agonist ending in -ride", "selegiline": "A -giline drug", "gastritis": "Stomach lining", "serotonin syndrome": "Too much 5-HT", "blood pressure": "Think cheese reaction", "bdnf": "A four-letter neuron growth factor", "fluoxetine": "A -oxetine that becomes norfluoxetine", "bupropion": "A -propion used to quit smoking", "alpha 2": "The presynaptic autoreceptor for NE", "trazodone": "A -zodone, the sedating one", "qrs prolongation": "Look at ventricular depolarization on ECG", "tyramine": "Amino acid derivative in aged food", "lithium": "The lightest metal", "agomelatine": "Its name hints at the sleep hormone", "venlafaxine": "Ends in -faxine", "sertraline": "Ends in -traline", "mirtazapine": "Ends in -azapine, but an antidepressant", "priapism": "A urologic emergency", "amitriptyline": "Ends in -triptyline, tertiary amine", "myocardial infarction": "A recent cardiac event", "mao-a": "The isoform that breaks down 5-HT and NE", "hypothyroidism": "An endocrine gland in the neck slows down", "mt1": "Melatonin receptor subtypes", "cyp2b6": "A CYP2B enzyme", "cyp2d6": "The CYP2D enzyme", "maoi": "Drugs that stop monoamine breakdown", "tau": "Three letters, also a Greek letter", "donepezil": "First-line, ends in -pezil", "galantamine": "Ends in -amine, nicotinic enhancer", "bradycardia": "Parasympathetic effect on the heart", "nmda": "A glutamate receptor, four letters", "memantine": "Adamantane relative, starts with “mem” as in memory", "lecanemab": "A -mab", "ginkgo": "A tree leaf extract", "rivastigmine": "A -stigmine", "piracetam": "A -racetam", "citicoline": "The name contains “choline”", "nss": "Plain salt solution", "zero order": "A constant amount eliminated per time", "gingival hyperplasia": "Ask a dentist", "hla-b15.02": "An HLA-B allele common in Asians", "valproic acid": "The name ends like a fatty acid", "neural tube defect": "Folate deficiency in early embryo", "levetiracetam": "A -racetam", "topiramate": "Ends in -amate", "alpha 2 delta": "Two Greek letters and a number", "mesolimbic": "VTA to the reward center", "tuberoinfundibular": "Hypothalamus to pituitary", "clozapine": "An -apine needing blood counts", "aripiprazole": "Ends in -piprazole", "tardive dyskinesia": "“Late” abnormal movement", "akathisia": "Cannot sit still", "neuroleptic malignant syndrome": "A dangerous reaction named after antipsychotics", "sodium": "Ion that depolarizes", "50": "A round, two-digit limit", "absence": "A staring spell", "megaloblastic anemia": "Large red cell precursors", "induce": "More enzyme or less?", "carbamazepine": "Tricyclic relative ending in -azepine", "haloperidol": "Butyrophenone ending in -peridol", "fluphenazine": "Fluorinated -azine", "chlorpromazine": "Chlorinated -azine", "risperidone": "Ends in -peridone", "cbc": "A routine three-letter blood test", "quetiapine": "An -apine starting with Q", "raise": "Is clearance blocked or boosted?", "lower": "Think enzyme induction", "decrease": "Does it help or hinder?", "increase": "Think enzyme induction and faster removal", "inhibitor": "Opposite of an inducer", "cgrp": "Four-letter neuropeptide", "cortical spreading depression": "A slow wave across the cortex", "caffeine": "Found in coffee", "ergotism": "Poisoning named after the drug family", "triptans": "Name ending of sumatriptan’s family", "rizatriptan": "A -triptan starting with R", "lasmiditan": "A -ditan", "5-ht1f": "A serotonin 1-family subtype", "asthma": "Bronchoconstriction", "flunarizine": "A -rizine calcium blocker", "nsaids": "COX inhibitors", "botox": "A bacterial toxin used cosmetically", "serotonin": "The mood transmitter that SSRIs act on", "raynaud": "Cold white fingers", "uncontrolled hypertension": "A pressure problem", "propranolol": "Ends in -olol", "betahistine": "The name contains a mediator of allergy", "scopolamine": "Classic motion sickness patch drug", "metoclopramide": "A -pramide antiemetic", "dimenhydrinate": "Close relative of diphenhydramine", "potency": "Less drug needed", "faster": "Less gas dissolves in blood", "nitrous oxide": "Laughing gas", "diffusion hypoxia": "Oxygen gets diluted in the alveoli", "sevoflurane": "A -flurane good for asthma", "isoflurane": "A pungent -flurane", "redistribution": "The drug moves, it is not destroyed", "propofol": "The milky white induction agent", "ketamine": "NMDA blocker causing dissociation", "atropine": "Classic antimuscarinic", "raised icp": "Think pressure inside the skull", "thiopental": "A sulfur-containing barbiturate", "second gas effect": "One gas helps the other", "beta blocker": "Drugs ending in -olol", "tolerance": "You need more for the same effect", "psychological dependence": "Craving in the mind", "gaba-a": "The main inhibitory ionotropic receptor", "generalized tonic clonic": "Stiffening then jerking", "36-60": "Between day two and day three", "tactile": "A sense of the skin", "delirium tremens": "Abbreviated DTs", "dat": "Three-letter dopamine carrier", "schizophrenia": "Chronic psychotic disorder", "thc": "Three letters, the “high”", "cbd": "Three letters, no “high”", "mu": "A Greek letter opioid receptor", "stimulation": "Coffee-like", "opioid like": "Morphine-like", "clonidine": "Alpha-2 agonist ending in -idine", "buprenorphine": "Its name ends like morphine", "precipitated": "Brought on suddenly by a drug", "nerve conduction": "Signal travel along axons", "pain": "The sensation you most want gone", "motor": "Movement", "esters": "The linkage cut in plasma", "liver": "Home of CYP450", "prolongs": "Less blood flow washes drug away", "phentolamine": "An alpha blocker", "lidocaine": "Also an antiarrhythmic", "prilocaine": "Its metabolite is o-toluidine", "bupivacaine": "Long-acting, bad for the heart", "articaine": "Dental amide with an extra ester", "mepivacaine": "Less vasodilation, avoided in obstetrics", "lipid solubility": "How well it dissolves in membranes", "pka": "pH at which half is ionized", "protein binding": "Attachment to plasma molecules", "aag": "An acute-phase glycoprotein, abbreviated", "weak base": "Proton acceptor", "un-ionized": "Uncharged", "ionized": "Charged", "1:10": "Use log ratio = pH − pKa", "a delta": "One A-type fiber and the unmyelinated type", "cyp450": "The liver’s drug-metabolizing family", "sulfonamides": "“Sulfa” antibacterials", "pseudocholinesterase": "Plasma enzyme with a “false” name", "epinephrine": "Adrenal hormone", "finger": "An end-artery body part", "acidification": "Make weak bases charged", "mouth": "Around where you eat", "inhibitory": "Remove the brakes", "tetracaine": "A -caine starting like “four”", "benzocaine": "A -caine starting like a ring", "cocaine": "Comes from the coca leaf", "o-toluidine": "A toluene-derived amine"};
+const NAMES="citalopram escitalopram nortriptyline amitriptyline trazodone nefazodone lorazepam clonazepam mepivacaine bupivacaine".split(" ");
 const Q=D.flatMap((t,m)=>t.trim().split("\n").map((l,i)=>{const[p,a,e]=l.split("#");return{id:m+"-"+i,m,p,a:a.split(";").map(x=>x.split("|")),e}}));
 const norm=s=>s.toLowerCase().replace(/α/g,"a").replace(/δ/g,"d").replace(/[^a-z0-9\u0e00-\u0e7f]/g,"");
 function dist(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,r[j]+1,r[j-1]+(a[i-1]!==b[j-1]));r=n}return r[b.length]}
@@ -148,7 +276,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const answer=q=>q.a.map(g=>g[0]).join(", ");
 function build(){const v=$("mod").value;list=Q.filter(q=>v==="all"||q.m==v);if(shuffle)for(let i=list.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}k=0;summary=false;render()}
 function render(){
-const q=list[k],s=st[q.id]||(st[q.id]={found:[],r:null});
+const q=list[k],s=st[q.id]||(st[q.id]={found:[],r:null});s.c=0;
 $("title").textContent=summary?"Review summary":M[q.m];
 $("count").textContent=(k+1)+" / "+list.length;
 $("prev").disabled=!summary&&k===0;$("next").disabled=summary;$("next").textContent=k===list.length-1?"Finish":"Next →";
@@ -164,7 +292,7 @@ $("card").innerHTML=`<p class="q">${esc(q.p)}</p>`+(s.r?"":`<input id="in" autoc
 if(s.r){$("go").onclick=step;$("go").focus({preventScroll:true});return}
 const inp=$("in");if(matchMedia("(pointer:fine)").matches)inp.focus({preventScroll:true});
 $("skip").onclick=()=>{s.r="s";render()};
-$("hint").onclick=()=>{s.h=(s.h||0)+1;$("ht").textContent="Hint: "+q.a.filter((g,i)=>!s.found.includes(i)).map(g=>{const t=g[0];let e=0,c=0;while(e<t.length-1&&c<s.h){if(t[e]!==" ")c++;e++}return t.slice(0,e)+"…"}).join(", ");$("hint").textContent="More hint";if(matchMedia("(pointer:fine)").matches)inp.focus()};
+$("hint").onclick=()=>{const cl=C[q.a[0][0]];if(cl&&!s.c){s.c=1;$("ht").textContent="Clue: "+cl;$("hint").textContent="Show letters";return}s.h=(s.h||0)+1;$("ht").textContent="Hint: "+q.a.filter((g,i)=>!s.found.includes(i)).map(g=>{const t=g[0];let e=0,c=0;while(e<t.length-1&&c<s.h){if(t[e]!==" ")c++;e++}return t.slice(0,e)+"…"}).join(", ");$("hint").textContent="More hint";if(matchMedia("(pointer:fine)").matches)inp.focus()};
 const submit=()=>{if(!inp.value.trim())return;
 let bad=false;for(const part of (q.a.length>1?inp.value.split(/,|;|\band\b/i):[inp.value])){if(!part.trim())continue;const i=q.a.findIndex(g=>match(part,g));if(i<0)bad=true;else if(!s.found.includes(i))s.found.push(i)}
 if(bad){s.r="i";s.typed=inp.value}else if(s.found.length===q.a.length)s.r="c";render()};
